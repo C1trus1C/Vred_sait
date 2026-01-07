@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Новый пост - Мой Блог{% endblock %}
+{% block content %}
+    <h2>Создать новый пост</h2>
+    <form method="POST" action="{{ url_for('new_post') }}">
+        <div>
+            <label for="title">Заголовок:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div>
+            <label for="content">Содержание:</label>
+            <textarea id="content" name="content" required></textarea>
+        </div>
+        <div>
+            <label for="author">Автор:</label>
+            <input type="text" id="author" name="author" value="Аноним" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Опубликовать</button>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+{% endblock %}
